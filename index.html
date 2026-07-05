@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="MiBook - Aplikasi manajemen buku pribadi untuk mencatat buku yang sedang dan sudah selesai dibaca." />
+  <title>MiBook</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="main.js"></script>
+</head>
+
+<body>
+
+  <header>
+    <h1>My Book Gw</h1>
+  </header>
+
+  <main>
+    <!-- Ini Form Tambah Buku -->
+    <section class="form-section">
+      <h2>Tambahkan MBG</h2>
+      <form id="bookForm" data-testid="bookForm">
+        <div class="form-group">
+          <label for="bookFormTitle">Masukkan judul buku</label>
+          <input id="bookFormTitle" type="text" required data-testid="bookFormTitleInput" />
+        </div>
+        <div class="form-group">
+          <label for="bookFormAuthor">Masukkan nama penulis</label>
+          <input id="bookFormAuthor" type="text" required data-testid="bookFormAuthorInput" />
+        </div>
+        <div class="form-group">
+          <label for="bookFormYear">Masukkan tahun terbit</label>
+          <input id="bookFormYear" type="number" min="1000" max="9999" required data-testid="bookFormYearInput" />
+        </div>
+        <div class="form-group checkbox-group">
+          <input id="bookFormIsComplete" type="checkbox" data-testid="bookFormIsCompleteCheckbox" />
+          <label for="bookFormIsComplete">Udah Selesai dibaca</label>
+        </div>
+        <div class="form-group form-submit">
+          <button id="bookFormSubmit" type="submit" data-testid="bookFormSubmitButton">
+            Masukkan Buku ke rak <span>Belum selesai dibaca</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Ini Form Cari Buku -->
+    <section class="search-section">
+      <form id="searchBook" data-testid="searchBookForm">
+        <div class="form-group">
+          <label for="searchBookTitle">Cari judul bukunya</label>
+          <input id="searchBookTitle" type="text" data-testid="searchBookFormTitleInput" />
+        </div>
+        <div class="form-group form-submit">
+          <button id="searchSubmit" type="submit" data-testid="searchBookFormSubmitButton">
+            Cari
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Ini Rak: Belum Selesai Dibaca -->
+    <section class="shelf-section">
+      <h2>Belum selesai dibaca</h2>
+      <div id="incompleteBookList" data-testid="incompleteBookList">
+        <!-- Buku akan di-render oleh JS -->
+      </div>
+    </section>
+
+    <!-- Ini Rak: Selesai Dibaca -->
+    <section class="shelf-section">
+      <h2>Selesai dibaca</h2>
+      <div id="completeBookList" data-testid="completeBookList">
+        <!-- Buku akan di-render oleh JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Ini Modal Edit Buku -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal">
+      <h3>Edit Data Buku</h3>
+      <div class="modal-form">
+        <div class="form-group">
+          <label for="editTitle">Judul Buku</label>
+          <input id="editTitle" type="text" />
+        </div>
+        <div class="form-group">
+          <label for="editAuthor">Penulis</label>
+          <input id="editAuthor" type="text" />
+        </div>
+        <div class="form-group">
+          <label for="editYear">Tahun Terbit</label>
+          <input id="editYear" type="number" min="1000" max="9999" />
+        </div>
+        <div class="form-group checkbox-group">
+          <input id="editIsComplete" type="checkbox" />
+          <label for="editIsComplete">Selesai dibaca</label>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cancel" id="editCancelBtn">Batal</button>
+          <button class="btn-save" id="editSaveBtn">Simpan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Ini Toast Container -->
+  <div id="toast-container"></div>
+
+</body>
+
+</html>
